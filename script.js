@@ -268,13 +268,17 @@ function initGalaxyHeartScene() {
   const canvas = document.getElementById("bg-canvas");
   const scene = new THREE.Scene();
 
+  const isPortrait = window.innerWidth < window.innerHeight;
+  const baseFov = isPortrait ? 84 : 72;
+  const targetCamZ = isPortrait ? 74 : 52;
+
   const camera = new THREE.PerspectiveCamera(
-    72,
+    baseFov,
     window.innerWidth / window.innerHeight,
     0.1,
     1000
   );
-  camera.position.set(0, 0, 62);
+  camera.position.set(0, 0, isPortrait ? 86 : 62);
   camera.lookAt(0, 0, 0);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -587,6 +591,9 @@ function initGalaxyHeartScene() {
     if (isScenePaused) return;
 
     const elapsed = clock.getElapsedTime();
+    const portraitNow = window.innerWidth < window.innerHeight;
+    const desiredFov = portraitNow ? 84 : 72;
+    const assembledZ = portraitNow ? 74 : 52;
 
     const hAttr = heartGeo.attributes.position;
     const gAttr = galaxyGeo.attributes.position;
@@ -626,8 +633,8 @@ function initGalaxyHeartScene() {
 
       heartPoints.rotation.z += 0.004;
       galaxyPoints.rotation.z -= 0.003;
-      camera.position.z += (52 - camera.position.z) * 0.025;
-      camera.fov += (76 - camera.fov) * 0.03;
+      camera.position.z += (assembledZ - camera.position.z) * 0.025;
+      camera.fov += (desiredFov + 4 - camera.fov) * 0.03;
       camera.updateProjectionMatrix();
     } else if (elapsed < 11.0) {
       // เฟส 3 (3.5 - 11.0 วิ): เส้นตรง 4 เส้นจาก 4 ทิศทางวิ่งเข้ามารวมตัวเป็นรูปหัวใจ
@@ -685,8 +692,8 @@ function initGalaxyHeartScene() {
 
       camera.position.x += (0 - camera.position.x) * 0.015;
       camera.position.y += (13 - camera.position.y) * 0.015;
-      camera.position.z += (52 - camera.position.z) * 0.015;
-      camera.fov += (60 - camera.fov) * 0.018;
+      camera.position.z += (assembledZ - camera.position.z) * 0.015;
+      camera.fov += (desiredFov - 10 - camera.fov) * 0.018;
       camera.updateProjectionMatrix();
       camera.lookAt(0, 2.5, 0);
 
@@ -761,8 +768,11 @@ function initGalaxyHeartScene() {
   animate();
 
   window.addEventListener("resize", () => {
+    const nextPortrait = window.innerWidth < window.innerHeight;
     camera.aspect = window.innerWidth / window.innerHeight;
+    camera.fov = nextPortrait ? 84 : 72;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 }
