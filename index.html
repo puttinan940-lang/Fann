@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ถึงแฟนนน 💙</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- ด่านที่ 1: หน้าล็อกอินรหัสผ่าน -->
+  <section id="login-screen" class="screen active">
+    <div class="card">
+      <h2>กรอกรหัสลับก่อนเข้า</h2>
+      <p class="hint">ลองเดาสิคะ 💙</p>
+      <input type="password" id="passcode" maxlength="6" placeholder="••••" inputmode="numeric" />
+      <button id="login-btn">ปลดล็อก</button>
+      <p id="error-msg" class="error"></p>
+    </div>
+  </section>
+
+  <!-- ด่านที่ 2: กดย้ำๆ ให้เต็มหลอด -->
+  <section id="click-screen" class="screen">
+    <div class="card">
+      <h2 id="click-title">ลองกดปุ่มนี้ดูสิ...</h2>
+      <p id="click-sub">กดย้ำๆ ให้เต็มหลอดเลย!</p>
+      <div class="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+      <button id="tap-btn" class="pulse-btn">💙 กดตรงนี้ (0/15)</button>
+    </div>
+  </section>
+
+  <!-- ด่านที่ 3: กาแล็กซี + หัวใจเม็ดพิกเซลใหญ่ขึ้น + 10 ข้อความลอยทั่วจอ -->
+  <section id="heart-screen" class="screen">
+    <canvas id="bg-canvas"></canvas>
+    <div id="floating-texts" class="floating-texts"></div>
+
+    <div class="bottom-controls">
+      <small></small>
+      <button id="next-page-btn" class="next-btn">กดสิ อิอิ</button>
+    </div>
+  </section>
+
+  <!-- ด่านที่ 4: หน้ารวมความทรงจำ (รูปภาพ + ข้อความต่างๆ) -->
+  <section id="next-screen" class="screen memory-screen">
+    <div class="memory-wrapper">
+      <div class="memory-header">
+        <h2>ความทรงจำกับแฟน</h2>
+        <p>ตลอดเวลาที่แฟนอยู่ข้างเค้า 💙</p>
+      </div>
+
+      <!-- การ์ดความทรงจำจะถูกสร้างจาก MEMORY_ITEMS ใน script.js -->
+      <div id="memory-list" class="memory-list"></div>
+
+      <div class="memory-footer-note">
+        <h3>เค้ารักแฟนที่สุดเลยนะคะ💙</h3>
+        <p>
+          จริงๆมีอีกเยอะมากกกกกเยอะจนเค้าเอาลงไม่หมดเลยแหละ
+          เค้าขอบคุณแฟนมากน้าที่เข้ามาเติมเต็มเค้าขนาดนี้ตั้งแต่มีแฟนเค้ากินข้าวอร่อยทุกวันเลยปีนี้เค้าโชคดีมากที่มีแฟนมาอยู่ข้างๆเค้าขอให้แฟนอยู่กับเค้าแบบนี้ไปเรื่อยๆเลยนะคะรักแฟนที่สุดเลยย💙
+        </p>
+        <button id="back-heart-btn" class="secondary-btn">⬅️ กลับไปดูหัวใจ 3D</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
