@@ -6,14 +6,14 @@ const TARGET_CLICKS = 15;
 const HEART_MESSAGES = [
   "Happy Anniversary 💙",
   "รักเธอมากๆ เลยนะ",
-  "อยู่ด้วยกันไปนานๆนะ",
+  "อยู่ด้วยกันไปเรื่อยๆนะ",
   "ONLY U",
   "ขอบคุณที่เข้ามานะคะ",
   "ยิ้มเยอะๆ นะคะคนเก่ง",
   "MY FAVORITE PERSON",
-  "LOVE YOU",
+  "RAK FANN",
   "FOREVER & ALWAYS",
-  "รักแฟนที่สุดในโลกกก",
+  "รักเมียที่สุดในโลกกก",
   "YOU & ME",
   "MY HAPPINESS",
   "ALWAYS YOURS",
@@ -26,25 +26,25 @@ const MEMORY_ITEMS = [
     date: "ความทรงจำที่ 1",
     title: "ถ่ายรูปคู่กับแฟนครั้งแรก",
     caption: "ถ่ายรูปคู่กับแฟนครั้งแรกเลย รูปนี้เค้าชอบมากกกกกกกก",
-    img: "IMG_0212.JPG"
+    img: "assets/IMG_0212.jpg"
   },
   {
     date: "ความทรงจำที่ 2",
     title: "หนองประจักษ์กับแฟน",
     caption: "ชอบพากันไปนั่งหนองมากแล้วแฟนก้ชอบพาถ่ายรูปสุดๆ",
-    img: "IMG_7051.JPG"
+    img: "assets/IMG_7051.jpg"
   },
   {
     date: "ความทรงจำที่ 3",
     title: "วันเกิดด",
     caption: "มีเแฟนเป็นหมูอ้วนทำตัวมึนๆถือเค้กให้ด้วยแหละ",
-    img: "IMG_1017.jpg"
+    img: "assets/IMG_1017.jpg"
   },
   {
     date: "ความทรงจำที่ 4",
     title: "ลอยกระทงกับแฟน",
     caption: "แฟนพาไปลอยกระทงคนเยอะมากกว่าจะได้กระทงเพราะสแกนจ่ายไม่ได้",
-    img: "IMG_9654.jpg"
+    img: "assets/IMG_9654.jpg"
   }
 ];
 // ==========================
@@ -192,7 +192,7 @@ const messages = [
   "ระวังน้าาา!!!"
 ];
 
-tapBtn.textContent = `💙 กดตรงนี้ (0/${TARGET_CLICKS})`;
+tapBtn.textContent = `💙 กดตรงนี้ๆๆ (0/${TARGET_CLICKS})`;
 
 tapBtn.addEventListener("click", () => {
   clicks++;
@@ -602,14 +602,14 @@ function initGalaxyHeartScene() {
       // เฟส 1 (0.0 - 1.05 วิ): ระเบิดฟุ้งกระจายออก
       for (let i = 0; i < heartCount * 3; i++) {
         hAttr.array[i] += heartVel[i];
-        heartVel[i] *= 1.02;
+        heartVel[i] *= 1.05;
       }
       for (let i = 0; i < galaxyCount * 3; i++) {
         gAttr.array[i] += (galaxyWarp[i] - gAttr.array[i]) * 0.032;
       }
-    } else if (elapsed < 3.5) {
+    } else if (elapsed < 4.0) {
       // เฟส 2 (1.05 - 3.5 วิ): วาร์ปแบบนุ่มๆ ให้ดาวค่อยๆ ลอยผ่านกล้อง
-      const warpSpeed = 1.55;
+      const warpSpeed = 2.5;
 
       for (let i = 0; i < heartCount; i++) {
         const idx = i * 3;
@@ -636,7 +636,7 @@ function initGalaxyHeartScene() {
       camera.position.z += (assembledZ - camera.position.z) * 0.025;
       camera.fov += (desiredFov + 4 - camera.fov) * 0.03;
       camera.updateProjectionMatrix();
-    } else if (elapsed < 11.0) {
+    } else if (elapsed < 10.0) {
       // เฟส 3 (3.5 - 11.0 วิ): เส้นตรง 4 เส้นจาก 4 ทิศทางวิ่งเข้ามารวมตัวเป็นรูปหัวใจ
       if (!warpFinished) {
         warpFinished = true;
